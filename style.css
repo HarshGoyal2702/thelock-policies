@@ -1,0 +1,95 @@
+/* The Lock: same ink-on-paper look as the app. No web fonts or scripts, so these
+   pages make no requests to anyone but the host. */
+:root {
+  --paper: #ffffff;
+  --wash: #f4f4f2;
+  --ink: #111111;
+  --ink2: #4a4a4a;
+  --ink3: #8a8a8a;
+  --line: #e4e4e2;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0d0d0d;
+    --wash: #1a1a1a;
+    --ink: #f2f2f2;
+    --ink2: #b4b4b4;
+    --ink3: #767676;
+    --line: #262626;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink2);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  font-size: 15px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 36px;
+}
+nav a { color: var(--ink2); text-decoration: none; }
+nav a:hover { color: var(--ink); text-decoration: underline; }
+nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+nav .name { color: var(--ink); font-family: Georgia, "Noto Serif", "Times New Roman", serif; font-weight: 600; margin-right: auto; }
+
+h1 {
+  font-family: Georgia, "Noto Serif", "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.updated { font-size: 14px; color: var(--ink2); margin: 0 0 24px; }
+
+.summary {
+  background: var(--wash);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 0 0 8px;
+}
+
+ol.sections { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+ol.sections > li { counter-increment: s; margin-top: 32px; padding-left: 32px; position: relative; }
+ol.sections > li::before {
+  content: counter(s);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  color: var(--ink3);
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+}
+
+h2 { font-size: 18px; font-weight: 600; color: var(--ink); margin: 0 0 6px; line-height: 1.4; }
+
+p { margin: 0 0 8px; }
+
+ul { list-style: none; padding: 0; margin: 0; }
+ul li { position: relative; padding-left: 18px; margin-bottom: 8px; }
+ul li::before { content: "–"; position: absolute; left: 0; color: var(--ink3); }
+
+a { color: var(--ink); }
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink3); }
